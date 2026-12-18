@@ -3,25 +3,26 @@
 RA Core Challenges
 ==================
 
-Accountability: Who Answers for an Attested Agent?
----------------------------------------------------
+Accountability: Evidence About Who Answers for the Agent
+--------------------------------------------------------
 
 Remote attestation can establish what an agent is, or was, at a point in
 time: which model, code, tools, configuration and context it was running.
 It does not, by itself, establish who answers for what the agent did. For a
-relying party deciding whether to accept an agent's action, these are two
+Relying Party deciding whether to accept an agent's action, these are two
 different questions, and the second one is where current attestation
 practice is thinnest.
 
 An agent acts under delegated authority. Someone commissioned it, settled
 the actions it is authorised to take and the limits on those actions, and
 remains answerable when it acts outside them. If none of that is visible to
-the relying party, a valid Attestation Result proves the integrity of a
-system whose mandate, oversight and answerability are unknown. The
-challenge for this Working Group is to identify which accountability
-arrangements can themselves be evidenced, so that a Verifier or relying
-party can appraise them alongside the technical state of the agent, rather
-than taking them on trust.
+the Relying Party, an Attestation Result that appraises as acceptable
+still only covers the integrity of a system whose mandate, oversight and
+answerability are unknown. The challenge for this
+Working Group is to identify which accountability
+arrangements can themselves be evidenced, so that a Verifier or Relying Party can
+appraise them alongside Evidence about the technical state of
+the agent, rather than taking them on trust.
 
 Candidate accountability properties for attestation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -37,7 +38,7 @@ position.
    :widths: 30 70
 
    * - Property
-     - What a Verifier or relying party could check
+     - What a Verifier could appraise, or a Relying Party could check
    * - Delegated-action schedule
      - The set of actions the agent is authorised to take, and the limits
        on that authority, settled when the agent was commissioned. Behaviour
@@ -70,26 +71,27 @@ Why this is an attestation challenge, not only a governance one
 Three of the properties above interact directly with the core attestation
 questions of this document. First, freshness: a material change, such as a
 supplier substituting a model or tool, can leave every technical
-measurement valid while changing what the agent is. Attestation triggers
-keyed only to load time or elapsed time will miss this; triggers keyed to
-changes in the delegated-action schedule and in the agent's composition
-would not. Second, appraisal: Reference Values today describe intended
+measurement valid while changing what the agent is. Triggers for
+generating fresh Evidence that are keyed only to load time or elapsed
+time will miss this; triggers keyed to changes in the delegated-action
+schedule and in the agent's composition would not. Second, appraisal: Reference Values today describe intended
 technical parts. Extending appraisal to the schedule, the credential and
 the decision-record mechanism would let a Verifier check that the agent
 that was measured is the agent that was authorised. Third, enforcement:
 an Attestation Result is one input to enforcement, and enforcement needs
 somewhere to go. A named accountable official and a working suspension
-route are what turn a negative or stale result into an action someone owns.
+route are what turn an Attestation Result that does not meet the Relying
+Party's policy, or stale Evidence, into an action someone owns.
 
 This section does not propose governance policy, which is outside the WG1
 charter. It proposes that accountability arrangements be treated as
-attestable properties with evidence requirements, in the same way as the
-technical parts of an agent, and that Deliverable 2 consider requirements
-for Evidence about them. The candidate terms used here (delegated-action
+properties for which Evidence can be generated and appraised, in the same
+way as the technical parts of an agent, and that Deliverable 2 consider
+requirements for such Evidence. The candidate terms used here (delegated-action
 schedule, decision record, accountable official, material change) are
 proposed for the FG-TIDA terminology work in WG0, and the same properties
-are under discussion in WG2 as candidates for remote attestation
-(fg-tida-wg2/wg2-ibea-charter issue #12).
+are under discussion in WG2 as candidate properties for attestation
+Evidence (fg-tida-wg2/wg2-ibea-charter issue #12).
 
 .. note::
 
